@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>gram Pro · 모션 검토</title><style>:root{color-scheme:dark;--scale:1;--ink:#f3f6fa;--muted:#93a3b2;--accent:#31c5f5;--panel:#101821;--line:#24313d}
+*{box-sizing:border-box}
+html{background:#080c11;color:var(--ink);font-family:"Noto Sans KR","Pretendard","Apple SD Gothic Neo",sans-serif}
+body{margin:0;min-width:320px}
+.page-header{max-width:1392px;margin:0 auto;padding:26px 28px 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eyebrow{font-size:13px;color:var(--accent)}
+h1{font-size:28px;line-height:1.25;margin:6px 0 0;letter-spacing:-.04em}
+.status{color:var(--muted);font-size:13px}
+main{max-width:1392px;margin:auto;padding:0 28px}
+.screen-region{position:relative}
+.player{max-width:1280px;margin:auto}
+.toolbar,.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin-bottom:10px}
+button,select{font:inherit;background:#16212b;border:1px solid var(--line);color:var(--ink);border-radius:7px;padding:9px 13px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--accent);outline:none}
+button.primary{background:var(--accent);color:#04111a;border-color:var(--accent);font-weight:700}
+button[aria-pressed=true],button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
+.viewport{width:100%;aspect-ratio:16/9;position:relative;background:black;overflow:hidden;border:1px solid #28333c}
+.stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:top left;transform:scale(var(--scale));background:#000;overflow:hidden}
+.visuals,.overlays{position:absolute;inset:0}
+.clip,.still{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;opacity:0;pointer-events:none}
+.clip.visible,.still.visible{opacity:1}
+.overlay-scene{position:absolute;inset:0;pointer-events:none}
+.copy{position:absolute;margin:0;white-space:pre-wrap;letter-spacing:-.03em;color:white;opacity:0;word-break:keep-all;overflow-wrap:normal;transform-origin:left center}
+.copy.usp{background:linear-gradient(105deg,#04d3db 0%,#397fe9 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.copy.widget{color:#eef7ff;letter-spacing:0;transform-origin:0 0;transform:skewY(-3deg)}
+.copy.sub{color:white}
+.copy[data-id="1503:419"]{color:#aebbc5}
+.usp-icon{position:absolute;width:62px;height:62px;opacity:0}
+.loader{position:absolute;bottom:16px;left:16px;color:#cbd9e3;background:#111b23;padding:6px 10px;border-radius:4px;font-size:12px}
+.timeline{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0 10px;font-variant-numeric:tabular-nums}
+.timeline span{color:var(--muted);font-size:13px;white-space:nowrap}
+input[type=range]{flex:1;min-width:80px;accent-color:var(--accent);cursor:pointer}
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.scenes button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;min-height:58px;padding:9px 12px;font-size:14px}
+.scenes .num{font-size:12px;color:var(--accent);font-weight:700}
+.mode-note{font-size:13px;color:var(--muted);margin:13px 0 20px}
+.editor{margin:20px auto 40px;max-width:1280px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+.editor-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.editor h2{font-size:20px;margin:0 0 8px}
+.editor p{color:var(--muted);font-size:14px}
+.editor-actions{display:flex;gap:8px;flex-wrap:wrap}
+.scene-select{display:flex;align-items:center;gap:12px;font-size:14px;margin:8px 0 20px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:12px}
+textarea{background:#0b1119;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit;font-size:15px;min-height:110px;resize:vertical;line-height:1.5}
+textarea:focus{border-color:var(--accent);outline:0}
+footer{max-width:1392px;margin:auto;padding:20px 28px 40px;display:flex;gap:20px;font-size:13px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent)}
+body.scroll-mode .screen-region{height:560vh}
+body.scroll-mode .player{position:sticky;top:12px;max-width:min(1280px,calc((100vh - 195px)*16/9));background:#080c11;z-index:5}
+body.scroll-mode .page-header{margin-bottom:8px}
+body.scroll-mode .editor{display:none}
+@media(max-width:700px){main,.page-header{padding-left:12px;padding-right:12px}.page-header{align-items:flex-start;flex-direction:column}h1{font-size:24px}.status{font-size:11px}.scenes{grid-template-columns:repeat(3,1fr)}button{font-size:12px;padding:8px 10px}.toolbar{gap:8px}.timeline{gap:8px}.timeline span{font-size:11px}.editor{padding:15px}body.scroll-mode .player{max-width:100%}}
+</style></head>
+<body>
+<header class="page-header">
+  <div><span class="eyebrow">LGE.com / gram Pro</span><h1>전체 모션 최종 검토</h1></div>
+  <span class="status">3840 × 2160 · 6 SCENES · 무음</span>
+</header>
+<main>
+  <section id="scrollRegion" class="screen-region">
+    <div id="stickyPlayer" class="player">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button id="play" type="button" class="primary">전체 재생</button>
+          <button id="pause" type="button" >일시정지</button>
+          <button id="restart" type="button">처음으로</button>
+        </div>
+        <div class="toolbar-right">
+          <button id="scrollToggle" type="button" aria-pressed="false">스크롤 모드</button>
+          <button id="editToggle" type="button" aria-expanded="false">텍스트 편집</button>
+        </div>
+      </div>
+      <div id="viewport" class="viewport">
+        <div id="stage" class="stage" aria-label="gram Pro 모션 콘텐츠">
+          <div id="visuals" class="visuals"><video class="clip visible" muted playsinline preload="auto" src="gram-pro-4k.mp4"></video></div>
+          <div id="overlays" class="overlays"></div>
+        </div>
+        <div id="loader" class="loader" hidden>영상 준비 중</div>
+      </div>
+      <div class="timeline">
+        <span id="sceneLabel">SCENE 00</span>
+        <input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
+        <span id="clockLabel">00:00 / 00:00</span>
+      </div>
+      <nav id="scenes" class="scenes" aria-label="장면 선택"></nav>
+      <p id="modeNote" class="mode-note">재생하거나 장면을 선택해 모션을 확인할 수 있습니다. 텍스트 편집에서 카피를 직접 수정하세요.</p>
+    </div>
+  </section>
+  <section id="editor" class="editor" hidden>
+    <div class="editor-head">
+      <div><h2>텍스트 편집</h2><p>장면을 선택하면 정착 상태에서 내용이 업데이트됩니다.</p></div>
+      <div class="editor-actions"><button id="exportCopy" type="button">JSON 저장</button><button id="importCopy" type="button">JSON 불러오기</button><button id="resetCopy" type="button">원문 복원</button><input type="file" id="fileInput" accept=".json,application/json" hidden></div>
+    </div>
+    <label class="scene-select">편집할 장면 <select id="editScene"></select></label>
+    <div id="fields" class="fields"></div>
+    <p id="editorMessage" role="status" class="mode-note"></p>
+  </section>
+</main>
+
+<script>window.GRAM_SCENES=[{"scene": "00", "label": "영상 몰입", "figma": "1503:294", "video": "clips/scene-00.mp4", "poster": "keyframes/scene-00.png", "motion": 2.9166666666666665, "hold": 0.20833333333333334, "copy": []}, {"scene": "01", "label": "디스플레이 등장", "figma": "1503:302", "video": "clips/scene-01.mp4", "poster": "keyframes/scene-01.png", "motion": 2.4583333333333335, "hold": 1.4166666666666667, "copy": [{"id": "1503:322", "text": "빠르게 지나가는 장면도\n작은 디테일까지\n선명하게 살려요.", "x": 40, "y": 285, "w": 336, "h": 150, "size": 36, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 50}, "textAlign": "LEFT", "role": "headline", "line": 50}]}, {"scene": "02", "label": "편집 위젯", "figma": "1503:325", "video": "clips/scene-02.mp4", "poster": "keyframes/scene-02.png", "motion": 2.8333333333333335, "hold": 1.375, "copy": [{"id": "1503:337", "text": "섬세한 색 보정부터\n고해상도 영상 편집까지\n부드럽게 작업해요.", "x": 40, "y": 285, "w": 336, "h": 150, "size": 36, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 50}, "textAlign": "LEFT", "role": "headline", "line": 50}]}, {"scene": "03", "label": "게임 전환", "figma": "1503:340", "video": "clips/scene-03.mp4", "poster": "keyframes/scene-03.png", "motion": 2.8333333333333335, "hold": 1.375, "copy": [{"id": "1503:357", "text": "영상 편집 중에도\n게임으로 매끄럽게\n전환할 수 있어요.", "x": 40, "y": 285, "w": 265, "h": 150, "size": 36, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 50}, "textAlign": "LEFT", "role": "headline", "line": 50}]}, {"scene": "04", "label": "멀티태스킹", "figma": "1503:360", "video": "clips/scene-04.mp4", "poster": "keyframes/scene-04.png", "motion": 3.1666666666666665, "hold": 2.4166666666666665, "copy": [{"id": "1503:371", "text": "영상 편집부터\n3D 설계까지\n강력한 GPU 성능으로\n여러 작업을 이어 가요.", "x": 894, "y": 86, "w": 322, "h": 200, "size": 36, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 50}, "textAlign": "LEFT", "role": "headline", "line": 50}, {"id": "1503:377", "text": "26년 최신\nIntel CPU 탑재", "x": 974, "y": 328, "w": 152, "h": 66, "size": 24, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 33}, "textAlign": "LEFT", "role": "usp", "line": 33}, {"id": "1503:383", "text": "높은 전력 효율로\n오래 가는 배터리", "x": 974, "y": 439, "w": 160, "h": 66, "size": 24, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 33}, "textAlign": "LEFT", "role": "usp", "line": 33}, {"id": "1503:389", "text": "가벼움 속에 담은 강력한\n메가 듀얼 쿨링팬", "x": 974, "y": 550, "w": 229, "h": 66, "size": 24, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 33}, "textAlign": "LEFT", "role": "usp", "line": 33}], "icons": [{"src": "data:image/png;base64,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", "x": 894, "y": 330}, {"src": "data:image/png;base64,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", "x": 894, "y": 441}, {"src": "data:image/png;base64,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", "x": 894, "y": 552}]}, {"scene": "05", "label": "제품 공개", "figma": "1503:392", "video": "clips/scene-05.mp4", "poster": "keyframes/scene-05.png", "motion": 2.8333333333333335, "hold": 2.2083333333333335, "copy": [{"id": "1503:416", "text": "AI PC 퍼포먼스", "x": 565, "y": 20, "w": 150, "h": 29, "size": 24, "weight": "SemiBold", "lineHeight": {"unit": "AUTO"}, "textAlign": "CENTER", "role": "sub", "line": 29}, {"id": "1503:418", "text": "초경량 속에 담은 강력한 퍼포먼스", "x": 273, "y": 65, "w": 734, "h": 50, "size": 36, "weight": "Bold", "lineHeight": {"unit": "PIXELS", "value": 50}, "textAlign": "CENTER", "role": "headline", "line": 50}, {"id": "1503:419", "text": "gram Pro에서 경험해 보세요.", "x": 273, "y": 123, "w": 734, "h": 28, "size": 23, "weight": "Regular", "lineHeight": {"unit": "AUTO"}, "textAlign": "CENTER", "role": "sub", "line": 28}]}];</script><script>(function () {
+  "use strict";
+  const video = document.querySelector("#visuals video");
+  const scenes = window.GRAM_SCENES;
+  const initialCopy = scenes.flatMap(scene => scene.copy.map(item => ({ id: item.id, text: item.text })));
+  const byId = id => document.getElementById(id);
+  const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+  const smooth = n => { const x = clamp(n, 0, 1); return x * x * (3 - 2 * x); };
+  const weight = { Bold: 700, Medium: 500, SemiBold: 600, Regular: 400 };
+  const entries = [];
+  let total = 0;
+  for (const scene of scenes) {
+    entries.push({ ...scene, start: total, end: total + scene.motion + scene.hold });
+    total += scene.motion + scene.hold;
+  }
+  const copyDefaults = Object.fromEntries(initialCopy.map(item => [item.id, item.text]));
+  const textValues = { ...copyDefaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem("gram-motion-copy-261228") || "{}");
+    for (const id of Object.keys(copyDefaults)) if (typeof saved[id] === "string") textValues[id] = saved[id];
+  } catch (_) {}
+  const elements = entries.map((scene, index) => {
+    const group = document.createElement("div");
+    group.className = "overlay-scene";
+    group.setAttribute("aria-hidden", "true");
+    byId("overlays").append(group);
+    const copyItems = scene.copy.map((copy) => {
+      const node = document.createElement("div");
+      node.className = "copy " + copy.role;
+      node.dataset.id = copy.id;
+      node.style.left = copy.x + "px";
+      node.style.top = copy.y + "px";
+      node.style.width = Math.max(copy.w, 20) + "px";
+      node.style.fontSize = copy.size + "px";
+      node.style.fontWeight = String(weight[copy.weight] || 400);
+      node.style.lineHeight = copy.line + "px";
+      node.style.textAlign = copy.textAlign.toLowerCase();
+      node.textContent = textValues[copy.id];
+      group.append(node);
+      return { node, copy };
+    });
+    const icons = (scene.icons || []).map(icon => {
+      const node = new Image();
+      node.src = icon.src; node.alt = ""; node.className = "usp-icon";
+      node.style.left = icon.x + "px"; node.style.top = icon.y + "px";
+      group.append(node);
+      return node;
+    });
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.innerHTML = '<span class="num">SCENE ' + scene.scene + '</span><span>' + scene.label + '</span>';
+    jump.onclick = () => jumpTo(index);
+    byId("scenes").append(jump);
+    const opt = document.createElement("option");
+    opt.value = String(index); opt.textContent = "SCENE " + scene.scene + " · " + scene.label;
+    byId("editScene").append(opt);
+    return {group, copyItems, icons, jump};
+  });
+  let time = 0, playing = false, scrollMode = false, previousTimestamp = null, activeIndex = -1;
+  const seek = byId("seek");
+  seek.max = String(total); seek.step = "0.01";
+  const viewport = byId("viewport");
+  function resize() {
+    viewport.style.setProperty("--scale", String(viewport.clientWidth / 1280));
+  }
+  new ResizeObserver(resize).observe(viewport);
+  resize();
+  function getIndex(t) {
+    const idx = entries.findIndex(entry => t < entry.end);
+    return idx < 0 ? entries.length - 1 : idx;
+  }
+  function stamp(t) {
+    const n = Math.max(0, Math.floor(t));
+    return String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0");
+  }
+  function updateCopies(index, local) {
+    const scene = entries[index];
+    const el = elements[index];
+    // Give the approved still a short lead before the first text becomes visible.
+    const reveal = local - scene.motion - .08;
+    const leaving = index === entries.length - 1 ? 1 : smooth((scene.end - scene.start - local) / .18);
+    const main = smooth(reveal / .40) * leaving;
+    let uspNumber = 0;
+    for (const item of el.copyItems) {
+      let alpha = main;
+      if (item.copy.role === "usp") {
+        alpha = smooth((reveal - .24 - .16 * uspNumber) / .40) * leaving;
+        const icon = el.icons[uspNumber++];
+        if (icon) icon.style.opacity = alpha;
+      }
+      item.node.style.opacity = alpha;
+    }
+    el.group.setAttribute("aria-hidden", main < .01 ? "true" : "false");
+  }
+  function render(t) {
+    time = clamp(t, 0, total);
+    const index = getIndex(time), scene = entries[index], local = time - scene.start;
+    for (let i = 0; i < elements.length; i++) {
+      const e = elements[i];
+      e.jump.setAttribute("aria-current", i === index ? "true" : "false");
+      for (const item of e.copyItems) item.node.style.opacity = "0";
+      for (const icon of e.icons) icon.style.opacity = "0";
+      e.group.setAttribute("aria-hidden", "true");
+    }
+    updateCopies(index, local);
+    byId("loader").hidden = video.readyState >= 2;
+    byId("sceneLabel").textContent = "SCENE " + scene.scene;
+    byId("clockLabel").textContent = stamp(time) + " / " + stamp(total);
+    seek.value = String(time);
+  }
+  function stop() {
+    playing = false; previousTimestamp = null;
+    video.pause();
+    byId("play").textContent = time >= total-.02 ? "다시 재생" : "전체 재생";
+  }
+  function display(t) {
+    if (Math.abs(video.currentTime-t)>.001) video.currentTime=t;
+    render(t);
+  }
+  function tick() {
+    render(video.currentTime);
+    if (playing) requestAnimationFrame(tick);
+  }
+  function play() {
+    if (scrollMode) toggleScroll(false);
+    if (playing) return;
+    if (video.ended) video.currentTime=0;
+    playing=true;
+    byId("play").textContent="재생 중";
+    video.play().then(tick).catch(stop);
+  }
+  function jumpTo(index) {
+    stop();
+    const scene = entries[index];
+    const target = scene.start + scene.motion + Math.min(scene.hold * .65, 1.3);
+    if (scrollMode) scrollToTime(target);
+    display(target);
+    byId("editScene").value = String(index);
+    if (!byId("editor").hidden) buildEditor(index);
+  }
+  function scrollToTime(t) {
+    const region = byId("scrollRegion");
+    const y0 = window.scrollY + region.getBoundingClientRect().top - 12;
+    const range = Math.max(1, region.offsetHeight - byId("stickyPlayer").offsetHeight);
+    window.scrollTo(0, y0 + range * t / total);
+  }
+  function onScroll() {
+    if (!scrollMode) return;
+    const region = byId("scrollRegion");
+    const span = Math.max(1, region.offsetHeight - byId("stickyPlayer").offsetHeight);
+    const progress = clamp((12 - region.getBoundingClientRect().top) / span, 0, 1);
+    display(progress * total);
+  }
+  function toggleScroll(enable) {
+    stop(); scrollMode = enable;
+    document.body.classList.toggle("scroll-mode", enable);
+    byId("scrollToggle").setAttribute("aria-pressed", String(enable));
+    byId("modeNote").textContent = enable ? "스크롤로 장면 이동과 카피 등장을 제어합니다. 역스크롤도 지원합니다." : "재생하거나 장면을 선택해 모션을 확인할 수 있습니다. 텍스트 편집에서 카피를 직접 수정하세요.";
+    if (enable) { byId("editor").hidden = true; byId("editToggle").setAttribute("aria-expanded","false"); requestAnimationFrame(() => { resize(); scrollToTime(time); }); }
+    else requestAnimationFrame(() => { resize(); byId("stickyPlayer").scrollIntoView({block:"start"}); render(time); });
+  }
+  function updateText(id, value) {
+    textValues[id] = value;
+    for (const el of elements) for (const item of el.copyItems) if (item.copy.id === id) item.node.textContent = value;
+    try { localStorage.setItem("gram-motion-copy-261228", JSON.stringify(textValues)); } catch (_) {}
+  }
+  function buildEditor(index) {
+    const fields = byId("fields");
+    fields.replaceChildren();
+    const scene = entries[index];
+    if (!scene.copy.length) {
+      const msg = document.createElement("p");
+      msg.textContent = "이 장면은 원래 카피가 없습니다.";
+      fields.append(msg); return;
+    }
+    for (const item of scene.copy) {
+      const label = document.createElement("label");
+      label.className = "field";
+      const caption = document.createElement("span");
+      caption.textContent = ({headline:"중심 문구",widget:"위젯 제목",usp:"USP",sub:"보조 문구"})[item.role] + " · " + item.size + "px";
+      const textarea = document.createElement("textarea");
+      textarea.value = textValues[item.id];
+      textarea.addEventListener("input", () => updateText(item.id, textarea.value));
+      label.append(caption, textarea); fields.append(label);
+    }
+  }
+  byId("play").onclick = play;
+  byId("pause").onclick = () => { stop(); render(time); };
+  byId("restart").onclick = () => { stop(); if (scrollMode) scrollToTime(0); display(0); };
+  seek.oninput = () => { stop(); const t = Number(seek.value); if (scrollMode) scrollToTime(t); display(t); };
+  byId("scrollToggle").onclick = () => toggleScroll(!scrollMode);
+  addEventListener("scroll", onScroll, {passive:true});
+  byId("editToggle").onclick = () => {
+    if (scrollMode) toggleScroll(false);
+    const panel = byId("editor");
+    panel.hidden = !panel.hidden;
+    byId("editToggle").setAttribute("aria-expanded", String(!panel.hidden));
+    if (!panel.hidden) { const idx = getIndex(time); jumpTo(idx); panel.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+  };
+  byId("editScene").onchange = () => jumpTo(Number(byId("editScene").value));
+  byId("resetCopy").onclick = () => {
+    for (const [id,value] of Object.entries(copyDefaults)) updateText(id,value);
+    buildEditor(Number(byId("editScene").value));
+    byId("editorMessage").textContent = "원래 문구를 복원했습니다.";
+  };
+  byId("exportCopy").onclick = () => {
+    const data = scenes.map(s => ({scene:s.scene,copy:s.copy.map(c=>({id:c.id,text:textValues[c.id]}))}));
+    const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob); const a = document.createElement("a");
+    a.href = url; a.download = "gram-copy.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    byId("editorMessage").textContent = "수정한 카피를 JSON으로 저장했습니다.";
+  };
+  byId("importCopy").onclick = () => byId("fileInput").click();
+  byId("fileInput").onchange = async (event) => {
+    try {
+      const data = JSON.parse(await event.target.files[0].text());
+      if (!Array.isArray(data)) throw new Error("지원하는 카피 JSON 형식이 아닙니다.");
+      for (const scene of data) for (const c of scene.copy || []) if (c.id in copyDefaults && typeof c.text==="string") updateText(c.id,c.text);
+      buildEditor(Number(byId("editScene").value)); byId("editorMessage").textContent = "카피를 불러왔습니다.";
+    } catch (e) { byId("editorMessage").textContent = e.message || "카피를 불러오지 못했습니다."; }
+    event.target.value = "";
+  };
+  video.addEventListener("loadeddata",()=>render(video.currentTime));
+  video.addEventListener("ended",()=>{stop();render(total);});
+  render(0);
+})();
+</script>
+</body>
+</html>
